@@ -1,280 +1,219 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZCAT COIN — $ZCAT | 1,000,000 AIRDROP</title>
+
+    <title>KOSIN — Temukan Kos Impianmu</title>
+    <meta name="description" content="Cari kos nyaman, aman, dan sesuai budget di KOSIN.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
-    
-    <style>
-      .phantom-modal { display: none; position: fixed; z-index: 99999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); justify-content: center; align-items: center; }
-      .phantom-modal.show { display: flex; }
-      .phantom-modal-box { background: #111118; border: 1px solid #35d98b; padding: 35px 30px; border-radius: 20px; width: 380px; text-align: center; color: white; position: relative; box-shadow: 0 0 30px rgba(53,217,139,0.3); }
-      .phantom-close { position: absolute; top: 15px; right: 20px; background: none; border: none; color: #888; font-size: 24px; cursor: pointer; }
-      .phantom-close:hover { color: white; }
-      .phantom-full-btn { width: 100%; }
-      .phantom-success { font-size: 50px; color: #35d98b; margin-bottom: 10px; }
-      .phantom-address { background: #1a1a22; padding: 12px; border-radius: 10px; color: #35d98b; font-weight: 700; margin: 15px 0; }
-      .hidden { display: none; }
-      .fomo-banner { background: linear-gradient(90deg, #35d98b, #a855ff); padding: 10px; text-align: center; font-weight: 700; color: #000; font-size: 14px; }
-      .highlight-green { color: #35d98b; }
-      .highlight-gold { color: #FFD700; }
-    </style>
 </head>
+
 <body>
 
-    <div class="fomo-banner">🎁 CLAIM 1,000,000 $ZCAT AIRDROP - ONLY 3,412 SLOTS LEFT | ENDS IN <span id="countdown" style="font-weight:700; color:#000;"></span></div>
-
-    <div class="bg-grid"></div>
-    <div class="glow glow-1"></div>
-    <div class="glow glow-2"></div>
-
-    <header class="navbar">
-        <div class="brand">
-            <div class="brand-logo">Z</div>
-            <div><div class="brand-name">ZCAT COIN</div><div class="brand-symbol">$ZCAT</div></div>
-        </div>
-        <nav>
-            <a href="#home" class="active">Home</a><a href="#about">About</a>
-            <a href="#tokenomics">Tokenomics</a><a href="#roadmap">Roadmap</a><a href="#airdrop">Airdrop</a>
-        </nav>
-        <button class="wallet-btn" id="connectWallet"><span>▣</span> CONNECT WALLET</button>
-    </header>
-
-    <main id="home">
-        <section class="hero">
-            <div class="hero-content">
-                <div class="eyebrow"><span></span>THE NEXT GENERATION MEMECOIN</div>
-                <h1>CLAIM YOUR SHARE OF <span class="highlight-gold">1,000,000 $ZCAT</span> <strong>AIRDROP</strong> 🚀</h1>
-                <p>ZCAT Coin is here. Join the movement and claim your free tokens before they're gone! <br>✅ 100% Free ✅ No Gas Fee ✅ Limited to 10,000 Wallets</p>
-                <div class="hero-symbol"><span>Z</span><b>$ZCAT</b></div>
-                <div class="hero-buttons">
-                    <button class="primary-btn" onclick="openPhantomModal()" style="margin-top:20px;">BUY $ZCAT NOW 🚀</button>
-                    <button class="secondary-btn" onclick="openPhantomModal()">BUY $ZCAT 🚀</button>
-                </div>
-                <p style="margin-top:15px; font-size:13px; color:#aaa;">⚡ 1,234 people claiming right now</p>
-            </div>
-            <div class="hero-character">
-                <div class="coin-orbit orbit-one"></div>
-                <div class="coin-orbit orbit-two"></div>
-                <div class="main-coin"><span>Z</span></div>
-                <img src="zcat.png" alt="ZCAT" class="williem-img">
-                <div class="floating-coin coin-a">Z</div>
-                <div class="floating-coin coin-b">Z</div>
-                <div class="floating-coin coin-c">Z</div>
-            </div>
-        </section>
-<!-- DEXSCREENER LIVE CHART -->
-<section class="section" id="chart" style="padding:80px 20px; background:#0a0a0f; border-radius:20px; margin:40px 20px;">
-  <div class="section-label" style="text-align:center;">04 — LIVE CHART</div>
-  <h2 style="text-align:center; margin-bottom:10px;">$ZCAT <span class="highlight-green">LIVE PRICE</span></h2>
-  <p style="text-align:center; color:#aaa; margin-bottom:30px;">Contract: <b style="color:#35d98b;">HcRLc9...qiDeJR</b></p>
-  
-  <div style="border:1px solid #35d98b; border-radius:20px; padding:10px; box-shadow:0 0 30px rgba(53,217,139,0.2);">
-    <iframe 
-      src="https://dexscreener.com/solana/HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR?embed=1&theme=dark&trades=0&info=0"
-      style="width:100%; height:650px; border:none; border-radius:12px;"
-      frameborder="0">
-    </iframe>
-  </div>
-
-  <div style="text-align:center; margin-top:20px;">
-    <a href="https://dexscreener.com/solana/btccxxtfi7a9xjte1exkn38jgie35s6gnerxd8dm61rc" target="_blank" class="secondary-btn">
-      VIEW ON DEXSCREENER ↗
+<!-- NAVBAR -->
+<header class="navbar">
+    <a href="#" class="brand">
+        <div class="brand-logo">K</div>
+        <span>KOSIN</span>
     </a>
-  </div>
-</section>
-        <section class="stats" id="stats">
-  <div class="stat-card" id="mc">
-    <div class="stat-icon">↗</div>
-    <div><small>MARKET CAP</small><strong>Loading...</strong><span id="mc-change"></span></div>
-  </div>
-  <div class="stat-card" id="holders">
-    <div class="stat-icon">♟</div>
-    <div><small>TXNS</small><strong>Loading...</strong><span id="holders-change"></span></div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-icon">◉</div>
-    <div><small>TOTAL SUPPLY</small><strong>1B</strong><span>ZCAT</span></div>
-  </div>
-  <div class="stat-card" id="liq">
-    <div class="stat-icon">◈</div>
-    <div><small>LIQUIDITY</small><strong>Loading...</strong><span id="liq-change"></span></div>
-  </div>
-  <div class="stat-card">
-    <div class="stat-icon">⌁</div>
-    <div><small>CHAIN</small><strong>SOL</strong><span>CHAIN</span></div>
-  </div>
-</section>
 
-<script>
-const CA = "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR";
+    <nav class="nav-menu">
+        <a href="#home">Beranda</a>
+        <a href="#listing">Cari Kos</a>
+        <a href="#about">Tentang Kami</a>
+    </nav>
 
-async function updateStats() {
-  try {
-    let res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${CA}`);
-    let data = await res.json();
-    let token = data.pairs[0];
+    <div class="nav-actions">
+        <button class="login-btn" id="loginBtn">Masuk</button>
+        <button class="owner-btn" id="ownerBtn">Pasang Iklan Kos</button>
+    </div>
+</header>
 
-    // MARKET CAP
-    document.querySelector("#mc strong").innerText = "$" + formatNumber(token.fdv);
-    document.querySelector("#mc-change").innerText = token.priceChange.h24.toFixed(2) + "%";
-    document.querySelector("#mc-change").className = token.priceChange.h24 > 0? "green" : "red";
 
-    // LIQUIDITY
-    document.querySelector("#liq strong").innerText = "$" + formatNumber(token.liquidity.usd);
-    
-    // HOLDERS - Dexscreener ga ada, kita pake angka dari dex
-    document.querySelector("#holders strong").innerText = formatNumber(token.txns.h24.buys + token.txns.h24.sells);
+<!-- HERO -->
+<main id="home">
 
-  } catch(e) { console.log("Gagal ambil data", e) }
-}
+<section class="hero">
+    <div class="hero-content">
 
-function formatNumber(num) {
-  if(num >= 1000000) return (num/1000000).toFixed(2) + "M";
-  if(num >= 1000) return (num/1000).toFixed(2) + "K";
-  return num.toFixed(2);
-}
-
-updateStats();
-setInterval(updateStats, 10000); // update tiap 10 detik
-</script>
-
-        <section class="about section" id="airdrop-info" style="background:#0a0a0f; border-radius:20px; padding:60px 20px;">
-            <div class="section-label">00 — AIRDROP</div>
-            <div class="about-grid">
-                <div><h2><span class="highlight-green">1 MILLION $ZCAT</span><br>GIVEN AWAY <span>FOR FREE!</span></h2></div>
-                <div class="about-text">
-                    <p>Celebrating the $ZCAT launch. We're giving away 1,000,000 tokens to the first 10,000 people who connect their wallet.</p>
-                    <ul style="list-style:none; padding:0; margin:20px 0;">
-                        <li>🔥 Claim in just 30 seconds</li>
-                        <li>🚀 Tokens distributed after TGE</li>
-                        <li>👑 Early holders get bonus for Season 2 airdrop</li>
-                    </ul>
-                    <button class="primary-btn" onclick="openPhantomModal()">CONNECT & CLAIM $ZCAT</button>
-                </div>
-            </div>
-        </section>
-
-        <section class="about section" id="about">
-            <div class="section-label">01 — ABOUT</div>
-            <div class="about-grid">
-                <div><h2>ONE CAT.<br><span>ONE COMMUNITY.</span></h2></div>
-                <div class="about-text"><p>ZCAT COIN is more than just another memecoin. It's a movement built on community, memes, and the power of the ZCAT army.</p><p>No fake promises. Just ZCAT, the community, and the journey to the moon.</p></div>
-            </div>
-        </section>
-
-        <section class="section" style="background:#0a0a0f; border-radius:20px; padding:60px 20px; text-align:center;">
-            <div class="section-label">PRESALE</div>
-            <h2>DON'T <span class="highlight-green">MISS OUT</span></h2>
-            <p>$ZCAT isn't just a meme. It's a community. It's a movement.</p>
-            <p>Presale Round 1: <b class="highlight-gold">Price $0.0001</b> - 10x on CEX Listing</p>
-            <button class="primary-btn" onclick="openPhantomModal()" style="background:linear-gradient(135deg, #a855f7, #9333ea); box-shadow:0 0 25px rgba(168,85,247,0.5);">
-  BUY $ZCAT NOW 🚀
-</button>
-            <p><small style="color:#aaa;">Price increases every 24 hours. Early birds get 20% bonus</small></p>
-        </section>
-
-        <section class="section" id="tokenomics">
-            <div class="section-label">02 — TOKENOMICS</div>
-            <div class="cards-grid">
-                <div class="panel token-panel"><h3>TOKENOMICS</h3><div class="token-chart"><div class="chart-inner"><strong>1B</strong><small>ZCAT</small></div></div><div class="legend"><div><i class="purple"></i><span>Liquidity</span><b>40%</b></div><div><i class="gold"></i><span>Marketing</span><b>20%</b></div><div><i class="blue"></i><span>Community</span><b>20%</b></div><div><i class="pink"></i><span>Team</span><b>10%</b></div><div><i class="green-dot"></i><span>Development</span><b>10%</b></div></div></div>
-                <div class="panel" id="roadmap"><h3>ROADMAP</h3><div class="roadmap"><div class="road-item"><div class="road-icon">🚀</div><div><small>PHASE 01</small><h4>LAUNCH</h4><p>Launch ZCAT COIN, website and build community.</p></div></div><div class="road-item"><div class="road-icon">📈</div><div><small>PHASE 02</small><h4>GROWTH</h4><p>Global marketing, partnerships and CEX listings.</p></div></div><div class="road-item"><div class="road-icon">🌐</div><div><small>PHASE 03</small><h4>EXPANSION</h4><p>Build utilities and expand the ZCAT ecosystem.</p></div></div></div></div>
-                <div class="panel" id="airdrop"><h3>AIRDROP CHECKER</h3><p class="panel-description">Check your wallet eligibility for the upcoming ZCAT COIN airdrop.</p><div class="wallet-input"><input type="text" id="walletAddress" placeholder="Paste your wallet address"><span>▣</span></div><button class="full-btn" onclick="checkAirdrop()">CHECK WALLET</button><div class="status-box"><small>YOUR STATUS</small><strong id="airdropStatus">NOT CHECKED</strong><p id="airdropMessage">Enter your wallet and check eligibility.</p></div></div>
-            </div>
-        </section>
-
-        <section class="community section">
-            <div><div class="section-label">03 — COMMUNITY</div><h2>10,000+ HOLDERS ALREADY <span>JOINED.</span></h2><p>Be part of the ZCAT COIN movement.</p></div>
-            <div style="margin:30px 0; text-align:left; max-width:600px; margin-inline:auto;">
-                <p>"Connected in 1 minute and got the airdrop notification. This is insane!" - <b>@crypto_ino</b></p>
-                <p>"Most bullish project of 2026. I'm going all in" - <b>@zcat_holder</b></p>
-            </div>
-            <div class="socials"><a href="#" title="Telegram">✈</a><a href="#" title="X">𝕏</a><a href="#" title="Discord">◉</a><a href="#" title="Instagram">◎</a><a href="#" title="TikTok">♪</a><a href="#" title="YouTube">▶</a></div>
-        </section>
-
-        <section class="quote"><div class="quote-mark">“</div><div><p>We don't just build a coin.<br><strong>We build a movement.</strong></p><span>— ZCAT</span></div><div class="big-w">Z</div></section>
-    </main>
-
-    <footer>
-        <div class="footer-brand"><div class="brand-logo">Z</div><div><strong>ZCAT COIN</strong><small>$ZCAT</small></div></div>
-        <p>© 2026 ZCAT COIN. All rights reserved.</p>
-        <p>Built with 💜 by ZCAT</p>
-    </footer>
-
-    <div class="modal" id="modal">
-        <div class="modal-box">
-            <button class="close-modal" onclick="closeModal()">×</button>
-            <div class="modal-logo">Z</div>
-            <h3 id="modalTitle">ZCAT COIN</h3>
-            <p id="modalText">Welcome to the ZCAT ecosystem.</p>
-            <button class="primary-btn" onclick="closeModal()">LET'S GO 🚀</button>
+        <div class="hero-label">
+            TEMUKAN TEMPAT TINGGAL TERBAIK
         </div>
+
+        <h1>
+            Cari Kos Nyaman,
+            <span>Mulai Hidup Baru.</span>
+        </h1>
+
+        <p>
+            Temukan berbagai pilihan kos dengan lokasi strategis,
+            fasilitas lengkap, dan harga sesuai kantongmu.
+        </p>
+
+        <!-- SEARCH BOX -->
+        <div class="search-box">
+
+            <div class="search-field">
+                <label>Lokasi atau nama kos</label>
+                <input
+                    type="text"
+                    id="searchLocation"
+                    placeholder="Contoh: Cianjur, Bandung..."
+                >
+            </div>
+
+            <div class="search-field">
+                <label>Tipe kos</label>
+                <select id="filterGender">
+                    <option value="">Semua tipe</option>
+                    <option value="putra">Kos Putra</option>
+                    <option value="putri">Kos Putri</option>
+                    <option value="campur">Kos Campur</option>
+                </select>
+            </div>
+
+            <div class="search-field">
+                <label>Harga maksimal</label>
+                <select id="filterPrice">
+                    <option value="">Semua harga</option>
+                    <option value="500000">Rp500 ribu</option>
+                    <option value="800000">Rp800 ribu</option>
+                    <option value="1000000">Rp1 juta</option>
+                    <option value="1500000">Rp1,5 juta</option>
+                    <option value="2000000">Rp2 juta</option>
+                </select>
+            </div>
+
+            <button id="searchBtn" class="search-btn">
+                Cari Kos
+            </button>
+
+        </div>
+
+        <div class="hero-info">
+            <span>✓ Pilihan kos beragam</span>
+            <span>✓ Informasi fasilitas</span>
+            <span>✓ Mudah dibandingkan</span>
+        </div>
+
     </div>
 
-    <div class="phantom-modal" id="phantomModal">
-        <div class="phantom-modal-box">
-            <button class="phantom-close" onclick="closePhantomModal()">×</button>
-            <div id="phantomStepConnect">
-                <div class="phantom-logo">
-                    <img src="phantom_light.png" alt="Logo" style="width: 50px; height: 50px;">
-                </div>
-                <h3>Connect Phantom Wallet</h3>
-<p class="phantom-sub"></p> 
-<div style="display:grid; grid-template-columns: repeat(6, 1fr); gap:10px; margin-top:20px; margin-bottom:20px;">
-                  <input type="text" id="name1" placeholder="1" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name2" placeholder="2" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name3" placeholder="3" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name4" placeholder="4" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name5" placeholder="5" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name6" placeholder="6" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name7" placeholder="7" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name8" placeholder="8" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name9" placeholder="9" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name10" placeholder="10" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name11" placeholder="11" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                  <input type="text" id="name12" placeholder="12" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#0f0f0f; color:#fff; outline:none; font-family:Inter; text-align:center;">
-                </div>
-                <button class="primary-btn phantom-full-btn" id="phantomConnectBtn" onclick="doPhantomConnect()">Connect & Claim</button>
-            </div>
-            <div id="phantomStepConnected" class="hidden">
-                <div class="phantom-success">✓</div>
-                <h3>Wallet Connected</h3>
-                <p style="margin:5px 0 10px; color:#aaa;">Phrase: <b id="phantomNameDisplay" style="color:#35d98b;"></b></p>
-                <p class="phantom-address" id="phantomAddress">7xKX...9wY2</p>
-                <button class="primary-btn phantom-full-btn" onclick="closePhantomModal()">Done</button>
-            </div>
-        </div>
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1000"
+            alt="Interior kamar kos nyaman"
+        >
+    </div>
+</section>
+
+
+<!-- QUICK FILTER -->
+<section class="quick-filter">
+    <div>
+        <h3>Temukan kos sesuai kebutuhanmu</h3>
+        <p>Pilih fasilitas yang kamu inginkan.</p>
     </div>
 
-    <script src="script.js"></script>
-    <script>
-// SET WAKTU END: 3 HARI DARI SEKARANG
-const countDownDate = new Date().getTime() + (3 * 24 * 60 * 60 * 1000); 
+    <div class="filter-chips">
+        <button class="chip" data-facility="AC">❄ AC</button>
+        <button class="chip" data-facility="WiFi">⌁ WiFi</button>
+        <button class="chip" data-facility="Kamar Mandi Dalam">♨ Kamar Mandi Dalam</button>
+        <button class="chip" data-facility="Parkir">⌂ Parkir</button>
+    </div>
+</section>
 
-const x = setInterval(function() {
-  const now = new Date().getTime();
-  const distance = countDownDate - now;
-    
-  // Hitung Hari, Jam, Menit, Detik
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-    
-  // Tampilkan hasilnya
-  document.getElementById("countdown").innerHTML = days + "d " + hours + "h "
-    + minutes + "m " + seconds + "s ";
-    
-  // Kalau udah habis
-  if (distance < 0) {
-    clearInterval(x);
-    document.getElementById("countdown").innerHTML = "ENDED";
-  }
-}, 1000); // update tiap 1 detik
-</script>
+
+<!-- LISTING -->
+<section class="listing-section" id="listing">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">REKOMENDASI KOS</span>
+            <h2>Temukan Kos Pilihan</h2>
+            <p>Berbagai pilihan kos untuk kebutuhan tempat tinggalmu.</p>
+        </div>
+
+        <select id="sortPrice" class="sort-select">
+            <option value="default">Urutan: Rekomendasi</option>
+            <option value="low">Harga Terendah</option>
+            <option value="high">Harga Tertinggi</option>
+        </select>
+    </div>
+
+    <div class="listing-count" id="listingCount"></div>
+
+    <div class="kos-grid" id="kosContainer">
+        <!-- Kartu kos dibuat otomatis oleh JavaScript -->
+    </div>
+
+    <div class="empty-state" id="emptyState" hidden>
+        <h3>Kos tidak ditemukan</h3>
+        <p>Coba ubah lokasi atau filter pencarianmu.</p>
+    </div>
+
+</section>
+
+
+<!-- PROMO OWNER -->
+<section class="owner-banner">
+    <div>
+        <span class="section-label">UNTUK PEMILIK KOS</span>
+        <h2>Punya Kos Kosong?</h2>
+        <p>Promosikan properti kosmu agar lebih mudah ditemukan calon penghuni.</p>
+    </div>
+
+    <button id="ownerBannerBtn">Pasang Iklan Sekarang</button>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <span class="section-label">TENTANG KOSIN</span>
+    <h2>Tempat yang Tepat untuk Memulai Cerita Baru.</h2>
+    <p>
+        KOSIN membantu pencari kos menemukan tempat tinggal
+        berdasarkan lokasi, harga, tipe, dan fasilitas yang dibutuhkan.
+    </p>
+</section>
+
+</main>
+
+
+<!-- DETAIL KOS MODAL -->
+<div class="modal" id="kosModal">
+    <div class="modal-content">
+
+        <button class="modal-close" id="closeModal">×</button>
+
+        <div id="kosDetail">
+            <!-- Detail kos dibuat oleh JavaScript -->
+        </div>
+
+    </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-brand">
+        <div class="brand-logo">K</div>
+        <strong>KOSIN</strong>
+    </div>
+
+    <p>Temukan kos yang tepat untuk perjalanan hidupmu.</p>
+
+    <small>© 2026 KOSIN. Demo marketplace kos.</small>
+</footer>
+
+
+<script src="script.js"></script>
+
 </body>
 </html>
