@@ -1485,3 +1485,63 @@ img {
   color: #929292;
   font-size: 14px;
 }
+/* KETENTUAN PENGAJUAN SEWA */
+
+.rental-terms {
+  border-bottom: 1px solid #e9e9e9;
+  padding-bottom: 38px;
+}
+
+.rental-terms h2 {
+  margin-bottom: 24px;
+}
+
+.rental-terms-content {
+  width: 100%;
+}
+
+.rental-term-main {
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #dedede;
+}
+
+.rental-term-main strong,
+.rental-term-item strong {
+  display: block;
+  color: #343a40;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rental-term-main p,
+.rental-term-item p {
+  margin: 9px 0 0;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.rental-term-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 22px;
+}
+
+.rental-term-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.rental-term-icon {
+  flex: 0 0 32px;
+  font-size: 21px;
+}
+
+@media (max-width: 600px) {
+  .rental-term-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
