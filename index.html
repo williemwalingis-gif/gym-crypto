@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="mamikos - Temukan hunian kos yang nyaman dan sesuai kebutuhanmu.">
-  <title>Parami Suites - mamikos</title>
+  <meta name="description" content="KOSIN - Temukan kos nyaman sesuai kebutuhanmu.">
+  <title>KOSIN | Detail Properti</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,367 +18,410 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="header-inner">
+
       <a href="#" class="brand">
-  <a href="#" class="brand">
-  <img src="./kosan.png" class="brand-logo" alt="mamikos">
-  mamikos
-</a>
-</a>
+        <img src="./kosan.png" class="brand-logo" alt="Logo KOSIN">
+      </a>
+
+      <form class="header-search" id="searchForm">
+        <span class="search-icon">⌕</span>
+        <input type="search" id="searchInput" placeholder="Masukan nama lokasi/area/alamat">
+        <button type="submit">Cari</button>
+      </form>
 
       <nav class="main-nav">
-        <a href="#detail">Cari Kos</a>
-        <a href="#facilities">Fasilitas</a>
-        <a href="#location">Lokasi</a>
+        <a href="#rooms">Cari Apa?⌄</a>
+        <a href="#facilities">Aktivitas</a>
+        <a href="#owner">Chat</a>
+        <a href="#reviews">Notifikasi</a>
+        <a href="#more">Lainnya⌄</a>
       </nav>
-
-      <div class="header-actions">
-        <button class="text-button" id="ownerLoginBtn">Masuk</button>
-        <button class="primary-button small-button" id="listPropertyBtn">Pasang Iklan</button>
-      </div>
 
       <button class="mobile-menu" id="mobileMenuBtn" aria-label="Buka menu">☰</button>
     </div>
   </header>
 
   <main>
+
+    <!-- NAVIGASI DETAIL -->
+    <nav class="detail-nav">
+      <div class="detail-nav-inner">
+        <a href="#photos" class="detail-nav-link active">Foto Properti</a>
+        <a href="#roomFacilities" class="detail-nav-link">Fasilitas Kamar</a>
+        <a href="#facilities" class="detail-nav-link">Fasilitas Umum</a>
+        <a href="#location" class="detail-nav-link">Lokasi</a>
+        <a href="#reviews" class="detail-nav-link">Review</a>
+        <a href="#owner" class="detail-nav-link">Pemilik Kos</a>
+      </div>
+    </nav>
+
     <!-- BREADCRUMB -->
     <div class="page-container breadcrumb">
-      <a href="#">Beranda</a><span>›</span>
-      <a href="#">Kos Tangerang</a><span>›</span>
-      <span>Parami Suites</span>
+      <a href="#">Home</a>
+      <span>›</span>
+      <a href="#">Kos Tangerang</a>
+      <span>›</span>
+      <a href="#">Kos Kelapa Dua</a>
+      <span>›</span>
+      <strong>Parami Suites Co Living</strong>
     </div>
 
-    <!-- PROPERTY TITLE -->
-    <section class="page-container property-heading" id="detail">
-      <div>
-        <div class="property-tags">
-          <span class="tag tag-blue">Kos Eksklusif</span>
-          <span class="tag tag-green">Campur</span>
-        </div>
-        <h1>Parami Suites Co Living</h1>
-        <p class="property-address">
-          <span>📍</span> Kelapa Dua, Kabupaten Tangerang, Banten
-        </p>
-      </div>
-
-      <div class="heading-actions">
-        <button class="outline-button" id="shareBtn">↗ Bagikan</button>
-        <button class="outline-button" id="favoriteBtn">♡ Simpan</button>
-      </div>
-    </section>
-
-    <!-- PHOTO GALLERY -->
-    <section class="page-container gallery-section">
+    <!-- GALERI FOTO -->
+    <section class="page-container gallery-section" id="photos">
       <div class="photo-gallery">
-        <button class="gallery-main photo-button" data-photo="0" aria-label="Lihat foto utama">
+
+        <button class="photo-button gallery-main" aria-label="Lihat foto utama">
           <img
-            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
-            alt="Interior properti kos modern"
-            id="mainPhoto">
+            src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=90"
+            alt="Interior properti kos modern">
         </button>
 
-        <button class="gallery-side photo-button" data-photo="1" aria-label="Lihat foto kamar">
+        <button class="photo-button gallery-side" aria-label="Lihat foto kedua">
           <img
-            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=85"
-            alt="Interior kamar kos">
+            src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85"
+            alt="Ruang keluarga modern">
         </button>
 
-        <button class="gallery-side photo-button" data-photo="2" aria-label="Lihat ruang bersama">
+        <button class="photo-button gallery-side last-photo" aria-label="Lihat semua foto">
           <img
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85"
-            alt="Ruang bersama">
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+            alt="Interior ruang bersama">
+          <span class="photo-count">▦ Semua Foto</span>
         </button>
 
-        <button class="gallery-side photo-button" data-photo="3" aria-label="Lihat area kamar">
-          <img
-            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=85"
-            alt="Area interior properti">
-        </button>
-
-        <button class="gallery-side last-photo photo-button" data-photo="4" aria-label="Lihat foto lainnya">
-          <img
-            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=85"
-            alt="Interior hunian">
-          <span class="photo-count">Lihat semua foto</span>
-        </button>
       </div>
     </section>
 
-    <!-- MAIN CONTENT -->
+    <!-- KONTEN UTAMA -->
     <section class="page-container content-layout">
+
       <div class="property-main">
 
-        <!-- OVERVIEW -->
-        <section class="content-section overview-section">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">INFORMASI PROPERTI</p>
-              <h2>Hunian nyaman untuk aktivitasmu</h2>
+        <!-- INFORMASI PROPERTI -->
+        <section class="property-intro">
+          <div class="property-badge">Kos <strong>Andalan</strong></div>
+
+          <h1>Parami Suites Co Living</h1>
+
+          <div class="property-meta">
+            <span class="gender-tag">Kos Campur</span>
+            <span class="meta-separator">·</span>
+            <span>📍 Kelapa Dua, Kabupaten Tangerang</span>
+          </div>
+
+          <div class="availability-row">
+            <span>▯ Tersisa <strong>3 kamar</strong></span>
+
+            <div class="heading-actions">
+              <button class="outline-button" id="favoriteBtn">♡ Simpan</button>
+              <button class="outline-button" id="shareBtn">♧ Bagikan</button>
             </div>
           </div>
 
-          <div class="overview-grid">
-            <div class="overview-item">
-              <span class="overview-icon">🏠</span>
-              <div><strong>Properti</strong><span>Kos eksklusif</span></div>
+          <div class="owner-summary">
+            <div>
+              <h3>Kos disewakan oleh Alya</h3>
+              <p>Online <strong>7 menit yang lalu</strong></p>
             </div>
-            <div class="overview-item">
-              <span class="overview-icon">👥</span>
-              <div><strong>Penghuni</strong><span>Campur</span></div>
-            </div>
-            <div class="overview-item">
-              <span class="overview-icon">🛏️</span>
-              <div><strong>Tipe kamar</strong><span>Private room</span></div>
-            </div>
-            <div class="overview-item">
-              <span class="overview-icon">📅</span>
-              <div><strong>Minimal sewa</strong><span>Bulanan</span></div>
-            </div>
+            <div class="owner-mini-logo">K</div>
           </div>
         </section>
 
-        <!-- ROOM TYPES -->
-        <section class="content-section" id="rooms">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">PILIH KAMAR</p>
-              <h2>Tipe kamar tersedia</h2>
-              <p class="section-subtitle">Pilih tipe kamar yang sesuai dengan kebutuhanmu.</p>
-            </div>
-          </div>
-
-          <div class="room-card">
-            <div class="room-image">
-              <img
-                src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=85"
-                alt="Kamar tipe Standard">
-            </div>
-            <div class="room-info">
-              <span class="tag tag-blue">Favorit</span>
-              <h3>Standard Room</h3>
-              <p>Tempat tidur, lemari, meja, dan kamar mandi.</p>
-              <div class="room-meta"><span>🛏️ 1 Bed</span><span>📐 ± 15 m²</span></div>
-            </div>
-            <div class="room-price">
-              <strong>Rp1.500.000</strong>
-              <span>/ bulan</span>
-              <button class="primary-button choose-room" data-room="Standard Room" data-price="1500000">Pilih kamar</button>
-            </div>
-          </div>
-
-          <div class="room-card">
-            <div class="room-image">
-              <img
-                src="https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=700&q=85"
-                alt="Kamar tipe Deluxe">
-            </div>
-            <div class="room-info">
-              <span class="tag tag-purple">Lebih luas</span>
-              <h3>Deluxe Room</h3>
-              <p>Kamar lebih luas dengan fasilitas tambahan.</p>
-              <div class="room-meta"><span>🛏️ 1 Bed</span><span>📐 ± 20 m²</span></div>
-            </div>
-            <div class="room-price">
-              <strong>Rp2.000.000</strong>
-              <span>/ bulan</span>
-              <button class="primary-button choose-room" data-room="Deluxe Room" data-price="2000000">Pilih kamar</button>
-            </div>
-          </div>
-
-          <div class="room-card">
-            <div class="room-image">
-              <img
-                src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=700&q=85"
-                alt="Kamar tipe Suite">
-            </div>
-            <div class="room-info">
-              <span class="tag tag-gold">Premium</span>
-              <h3>Suite Room</h3>
-              <p>Ruang istirahat premium dengan area lebih lega.</p>
-              <div class="room-meta"><span>🛏️ 1 Bed</span><span>📐 ± 25 m²</span></div>
-            </div>
-            <div class="room-price">
-              <strong>Rp2.500.000</strong>
-              <span>/ bulan</span>
-              <button class="primary-button choose-room" data-room="Suite Room" data-price="2500000">Pilih kamar</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- FACILITIES -->
-        <section class="content-section" id="facilities">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">KENYAMANAN PENGHUNI</p>
-              <h2>Fasilitas properti</h2>
-            </div>
-          </div>
-
-          <div class="facility-grid">
-            <div class="facility-item"><span>❄️</span> AC</div>
-            <div class="facility-item"><span>📶</span> WiFi</div>
-            <div class="facility-item"><span>🚿</span> Kamar mandi dalam</div>
-            <div class="facility-item"><span>🛏️</span> Kasur</div>
-            <div class="facility-item"><span>🧺</span> Area laundry</div>
-            <div class="facility-item"><span>🅿️</span> Parkir</div>
-            <div class="facility-item"><span>🛋️</span> Area bersama</div>
-            <div class="facility-item"><span>🔒</span> Keamanan</div>
-          </div>
-          <p class="demo-note">*Informasi fasilitas merupakan data contoh untuk demonstrasi mamikos.</p>
-        </section>
-
-        <!-- DESCRIPTION -->
+        <!-- KEUNGGULAN -->
         <section class="content-section">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">TENTANG PROPERTI</p>
-              <h2>Deskripsi kos</h2>
+          <h2>Keunggulan Kos Andalan</h2>
+
+          <div class="feature-list">
+            <div class="feature-item">
+              <span class="feature-icon">♙</span>
+              <div>
+                <strong>Asuransi Khusus Penyewa</strong>
+                <p>Perlindungan atas kompensasi kehilangan barang dan fasilitas pada unit kamar.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <span class="feature-icon">▣</span>
+              <div>
+                <strong>Booking Langsung</strong>
+                <p>Ajukan sewa kos melalui website KOSIN tanpa proses yang rumit.</p>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <span class="feature-icon">⌕</span>
+              <div>
+                <strong>Survei Kos Tersedia</strong>
+                <p>Hubungi pemilik untuk mengatur jadwal survei kamar.</p>
+              </div>
             </div>
           </div>
+        </section>
+
+        <!-- REFUND -->
+        <section class="content-section">
+          <h2>Ketentuan Refund</h2>
+
+          <div class="feature-item">
+            <span class="feature-icon">↩</span>
+            <div>
+              <strong>Ketentuan pengembalian deposit</strong>
+              <p>Deposit dapat dikembalikan sesuai kesepakatan dan kondisi kamar saat masa sewa berakhir.</p>
+              <a href="#rules" class="text-link">Lihat ketentuannya</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPESIFIKASI KAMAR -->
+        <section class="content-section" id="roomFacilities">
+          <h2>Spesifikasi tipe kamar</h2>
+
+          <div class="specification-list">
+            <div class="specification-item">
+              <span>▧</span>
+              <p>3 × 4 meter</p>
+            </div>
+
+            <div class="specification-item">
+              <span>⚡</span>
+              <p>Listrik termasuk biaya sewa</p>
+            </div>
+
+            <div class="specification-item">
+              <span>▣</span>
+              <p>Kamar mandi dalam</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FASILITAS KAMAR -->
+        <section class="content-section">
+          <h2>Fasilitas kamar</h2>
+
+          <div class="amenity-grid">
+            <div class="amenity-item"><span>❄</span> AC</div>
+            <div class="amenity-item"><span>▤</span> Kasur</div>
+            <div class="amenity-item"><span>▱</span> Meja</div>
+            <div class="amenity-item"><span>▣</span> TV</div>
+            <div class="amenity-item"><span>▥</span> Ventilasi</div>
+            <div class="amenity-item"><span>▤</span> Lemari</div>
+            <div class="amenity-item"><span>▧</span> Jendela</div>
+            <div class="amenity-item"><span>◉</span> Cermin</div>
+          </div>
+        </section>
+
+        <!-- KAMAR MANDI -->
+        <section class="content-section">
+          <h2>Fasilitas kamar mandi</h2>
+
+          <div class="amenity-grid">
+            <div class="amenity-item"><span>♨</span> Kamar mandi dalam</div>
+            <div class="amenity-item"><span>▣</span> Kloset duduk</div>
+            <div class="amenity-item"><span>♧</span> Wastafel</div>
+            <div class="amenity-item"><span>♨</span> Shower</div>
+          </div>
+        </section>
+
+        <!-- FASILITAS UMUM -->
+        <section class="content-section" id="facilities">
+          <h2>Fasilitas umum</h2>
+
+          <div class="amenity-grid">
+            <div class="amenity-item"><span>📶</span> WiFi</div>
+            <div class="amenity-item"><span>🅿</span> Parkir motor</div>
+            <div class="amenity-item"><span>🍳</span> Dapur bersama</div>
+            <div class="amenity-item"><span>🧺</span> Area laundry</div>
+            <div class="amenity-item"><span>🔒</span> CCTV</div>
+            <div class="amenity-item"><span>🛋</span> Ruang bersama</div>
+          </div>
+        </section>
+
+        <!-- PERATURAN -->
+        <section class="content-section" id="rules">
+          <h2>Peraturan khusus tipe kamar ini</h2>
+
+          <div class="rules-list">
+            <div class="rule-item">
+              <span>♙</span>
+              <p>Maksimal 1 orang per kamar.</p>
+            </div>
+            <div class="rule-item">
+              <span>♧</span>
+              <p>Tidak diperuntukkan bagi pasangan.</p>
+            </div>
+            <div class="rule-item">
+              <span>⌂</span>
+              <p>Menjaga kebersihan dan ketertiban lingkungan kos.</p>
+            </div>
+            <div class="rule-item">
+              <span>Rp</span>
+              <div>
+                <strong>Deposit Rp500.000</strong>
+                <p>Dikembalikan pada akhir masa sewa sesuai ketentuan.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DESKRIPSI -->
+        <section class="content-section">
+          <h2>Cerita pemilik tentang kos ini</h2>
+
           <div class="description-text" id="descriptionText">
             <p>
-              Selamat datang di Parami Suites Co Living, hunian bergaya modern
-              yang dirancang untuk memberikan kenyamanan dalam beraktivitas
-              dan beristirahat.
+              Parami Suites Co Living merupakan hunian modern yang dirancang
+              untuk memberikan kenyamanan bagi penghuni. Kamar memiliki desain
+              minimalis dengan tata ruang yang rapi dan fasilitas penunjang
+              kebutuhan sehari-hari.
             </p>
             <p>
-              Properti ini memiliki beberapa pilihan tipe kamar dengan desain
-              minimalis, area bersama, serta fasilitas penunjang kebutuhan
-              sehari-hari.
-            </p>
-            <p>
-              Lokasinya berada di kawasan Kelapa Dua, Kabupaten Tangerang,
-              dengan akses menuju berbagai area aktivitas dan fasilitas umum.
+              Lokasi berada di kawasan Kelapa Dua, Kabupaten Tangerang.
+              Hunian ini cocok bagi mahasiswa maupun pekerja yang membutuhkan
+              tempat tinggal praktis dan nyaman.
             </p>
           </div>
-          <p class="demo-note">*Deskripsi ini adalah contoh konten, bukan informasi properti terverifikasi.</p>
+
+          <button class="text-button description-toggle" id="descriptionToggle">
+            Lihat lebih banyak
+          </button>
         </section>
 
-        <!-- RULES -->
-        <section class="content-section">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">KETENTUAN PENGHUNI</p>
-              <h2>Peraturan kos</h2>
-            </div>
-          </div>
-          <ul class="rules-list">
-            <li>Menjaga kebersihan kamar dan area bersama.</li>
-            <li>Menjaga ketenangan dan kenyamanan penghuni lain.</li>
-            <li>Mematuhi ketentuan kunjungan tamu dari pengelola.</li>
-            <li>Menjaga fasilitas properti dengan baik.</li>
-          </ul>
-        </section>
-
-        <!-- LOCATION -->
+        <!-- LOKASI -->
         <section class="content-section" id="location">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">LOKASI PROPERTI</p>
-              <h2>Kelapa Dua, Tangerang</h2>
-              <p class="section-subtitle">Kabupaten Tangerang, Banten, Indonesia</p>
-            </div>
-          </div>
+          <h2>Lokasi kos</h2>
+          <p class="section-subtitle">Kelapa Dua, Kabupaten Tangerang, Banten</p>
+
           <div class="map-placeholder">
-            <span class="map-pin">📍</span>
-            <strong>Lokasi contoh mamikos</strong>
-            <span>Peta lokasi dapat diintegrasikan pada tahap berikutnya.</span>
+            <span>📍</span>
+            <strong>Lokasi properti</strong>
+            <p>Peta lokasi demo KOSIN</p>
           </div>
         </section>
 
-        <!-- OWNER -->
-        <section class="content-section owner-section">
-          <div class="owner-avatar">P</div>
-          <div class="owner-info">
-            <p class="eyebrow">PENGELOLA PROPERTI</p>
-            <h3>Parami Property</h3>
-            <span>Profil pengelola demo</span>
+        <!-- REVIEW -->
+        <section class="content-section" id="reviews">
+          <h2>Review penghuni</h2>
+
+          <div class="review-empty">
+            <span>☆</span>
+            <strong>Belum ada review</strong>
+            <p>Jadilah penghuni pertama yang memberikan ulasan.</p>
           </div>
-          <button class="outline-button" id="contactOwnerBtn">Hubungi pengelola</button>
         </section>
+
+        <!-- PEMILIK -->
+        <section class="content-section owner-section" id="owner">
+          <div class="owner-avatar">A</div>
+          <div class="owner-info">
+            <h3>Alya</h3>
+            <p>Pemilik / Pengelola Kos</p>
+            <span>Profil pengelola demo KOSIN</span>
+          </div>
+          <button class="outline-button" id="contactOwnerBtn">Tanya Pemilik</button>
+        </section>
+
       </div>
 
       <!-- BOOKING SIDEBAR -->
       <aside class="booking-sidebar">
         <div class="booking-card">
-          <div class="booking-label">MULAI DARI</div>
-          <div class="booking-price">Rp1.500.000<span>/ bulan</span></div>
-          <div class="booking-divider"></div>
+
+          <div class="booking-price">
+            Rp1.500.000<span>/bulan</span>
+          </div>
+
+          <div class="booking-fields">
+            <label class="visually-hidden" for="moveInDate">Mulai kos</label>
+            <input type="date" id="moveInDate" aria-label="Tanggal mulai kos">
+
+            <label class="visually-hidden" for="durationSelect">Durasi sewa</label>
+            <select id="durationSelect">
+              <option value="1">Per Bulan</option>
+              <option value="3">3 Bulan</option>
+              <option value="6">6 Bulan</option>
+              <option value="12">12 Bulan</option>
+            </select>
+          </div>
 
           <label for="roomSelect">Pilih tipe kamar</label>
           <select id="roomSelect">
-            <option value="1500000" data-room="Standard Room">Standard Room - Rp1.500.000</option>
-            <option value="2000000" data-room="Deluxe Room">Deluxe Room - Rp2.000.000</option>
-            <option value="2500000" data-room="Suite Room">Suite Room - Rp2.500.000</option>
+            <option value="1500000" data-room="Standard Room">Standard Room</option>
+            <option value="2000000" data-room="Deluxe Room">Deluxe Room</option>
+            <option value="2500000" data-room="Suite Room">Suite Room</option>
           </select>
 
-          <label for="moveInDate">Rencana tanggal masuk</label>
-          <input type="date" id="moveInDate">
-
           <div class="booking-summary">
-            <span>Tipe kamar</span>
-            <strong id="summaryRoom">Standard Room</strong>
-            <span>Harga per bulan</span>
-            <strong id="summaryPrice">Rp1.500.000</strong>
+            <div>
+              <span>Tipe kamar</span>
+              <strong id="summaryRoom">Standard Room</strong>
+            </div>
+            <div>
+              <span>Harga per bulan</span>
+              <strong id="summaryPrice">Rp1.500.000</strong>
+            </div>
           </div>
 
-          <button class="primary-button booking-button" id="bookingBtn">Ajukan booking</button>
-          <button class="outline-button contact-button" id="sidebarContactBtn">Hubungi pengelola</button>
+          <button class="outline-button contact-button" id="sidebarContactBtn">
+            ▣ Tanya Pemilik
+          </button>
+
+          <button class="primary-button booking-button" id="bookingBtn">
+            Ajukan Sewa
+          </button>
 
           <p class="booking-disclaimer">
-            Belum ada pembayaran. Booking pada website demo ini hanya simulasi.
+            Simulasi pengajuan sewa. Belum ada pembayaran sungguhan.
           </p>
         </div>
-
-        <div class="help-card">
-          <span class="help-icon">💬</span>
-          <div>
-            <strong>Butuh bantuan?</strong>
-            <p>Tim mamikos siap membantu pencarian kosmu.</p>
-          </div>
-        </div>
       </aside>
+
     </section>
   </main>
 
-  <!-- PHOTO LIGHTBOX -->
+  <!-- LIGHTBOX -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">×</button>
-    <button class="lightbox-arrow prev" id="prevPhoto" aria-label="Foto sebelumnya">‹</button>
+    <button class="lightbox-close" id="lightboxClose">×</button>
+    <button class="lightbox-arrow prev" id="prevPhoto">‹</button>
     <img src="" alt="Foto properti" id="lightboxImage">
-    <button class="lightbox-arrow next" id="nextPhoto" aria-label="Foto berikutnya">›</button>
+    <button class="lightbox-arrow next" id="nextPhoto">›</button>
     <div class="lightbox-counter" id="photoCounter"></div>
   </div>
 
   <!-- BOOKING MODAL -->
   <div class="modal-overlay" id="bookingModal" aria-hidden="true">
     <div class="modal-card">
-      <button class="modal-close" id="bookingModalClose" aria-label="Tutup">×</button>
-      <div class="modal-icon">📋</div>
-      <h2>Konfirmasi booking</h2>
-      <p>Berikut ringkasan pengajuan booking demo kamu.</p>
+      <button class="modal-close" id="bookingModalClose">×</button>
+      <div class="modal-icon">🏠</div>
+      <h2>Ajukan Sewa</h2>
+      <p>Periksa detail pengajuan sewa sebelum melanjutkan.</p>
+
       <div class="modal-summary">
         <div><span>Properti</span><strong>Parami Suites Co Living</strong></div>
         <div><span>Tipe kamar</span><strong id="modalRoom">Standard Room</strong></div>
         <div><span>Harga per bulan</span><strong id="modalPrice">Rp1.500.000</strong></div>
         <div><span>Tanggal masuk</span><strong id="modalDate">Belum dipilih</strong></div>
       </div>
-      <button class="primary-button booking-button" id="confirmBookingBtn">Konfirmasi simulasi</button>
-      <p class="booking-disclaimer">Ini hanya demo. Tidak ada transaksi atau reservasi sungguhan.</p>
+
+      <button class="primary-button booking-button" id="confirmBookingBtn">
+        Konfirmasi Simulasi
+      </button>
+
+      <p class="booking-disclaimer">Ini hanya demo. Tidak ada transaksi sungguhan.</p>
     </div>
   </div>
 
   <!-- TOAST -->
   <div class="toast" id="toast" role="status"></div>
 
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="page-container footer-inner">
       <a href="#" class="brand">
-  <img src="images/kosan.png" class="brand-logo" alt="mamikos">
-  mamikos
-</a>
+        <img src="./kosan.png" class="brand-logo" alt="Logo KOSIN">
+        <span>KOSIN</span>
+      </a>
       <p>Temukan tempat nyaman untuk cerita barumu.</p>
-      <span>© 2026 mamikos. Demo website.</span>
+      <span>© 2026 KOSIN. Demo website.</span>
     </div>
   </footer>
 
