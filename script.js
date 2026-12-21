@@ -208,8 +208,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // SHARE
   document.getElementById("shareBtn").addEventListener("click", async () => {
     const shareData = {
-      title: "Parami Suites Co Living - KOSIN",
-      text: "Lihat properti kos ini di KOSIN.",
+      title: "Parami Suites Co Living - mamikos",
+      text: "Lihat properti kos ini di mamikos.",
       url: window.location.href
     };
 
@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("listPropertyBtn").addEventListener("click", () => {
-    showToast("Fitur pasang iklan akan segera hadir di KOSIN.");
+    showToast("Fitur pasang iklan akan segera hadir di mamikos.");
   });
 
   // MOBILE NAVIGATION
@@ -295,5 +295,5 @@ document.addEventListener("DOMContentLoaded", () => {
   // INITIALIZE
   updateRoom();
 
-  console.log("KOSIN Property Detail Demo berhasil dimuat.");
+  console.log("mamikos Property Detail Demo berhasil dimuat.");
 });
