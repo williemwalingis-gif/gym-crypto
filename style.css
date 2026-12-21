@@ -1384,3 +1384,104 @@ img {
     grid-template-columns: 1fr 1fr;
   }
 }
+/* ===============================
+   LOKASI & TEMPAT TERDEKAT
+================================ */
+
+#location .map-direction-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  margin-bottom: 28px;
+  padding: 11px 20px;
+  background: #159b55;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#location .map-direction-btn:hover {
+  background: #107d44;
+}
+
+#location .nearby-section {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #eeeeee;
+}
+
+#location .nearby-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+#location .nearby-tab {
+  padding: 10px 17px;
+  border: 1px solid #dedede;
+  border-radius: 30px;
+  background: #fff;
+  color: #444;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#location .nearby-tab.active {
+  border: 1px solid #159b55;
+  color: #159b55;
+  font-weight: 600;
+}
+
+#location .nearby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+#location .nearby-list[hidden] {
+  display: none !important;
+}
+
+#location .nearby-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+#location .nearby-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  font-size: 21px;
+  text-align: center;
+}
+
+#location .nearby-item > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+#location .nearby-item strong {
+  display: block;
+  margin: 0;
+  color: #30343b;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#location .nearby-item p {
+  margin: 0;
+  color: #929292;
+  font-size: 14px;
+}
