@@ -1,12 +1,14 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+
+  // =====================================
   // ELEMENTS
+  // =====================================
+
   const toast = document.getElementById("toast");
-  const roomSelect = document.getElementById("roomSelect");
   const durationSelect = document.getElementById("durationSelect");
   const bookingPrice = document.querySelector(".booking-price");
 
-  const summaryRoom = document.getElementById("summaryRoom");
   const summaryPrice = document.getElementById("summaryPrice");
   const moveInDate = document.getElementById("moveInDate");
 
@@ -15,11 +17,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxImage = document.getElementById("lightboxImage");
   const photoCounter = document.getElementById("photoCounter");
 
+  // CHAT ELEMENTS
+  const ownerChat = document.getElementById("ownerChat");
+  const chatOverlay = document.getElementById("chatOverlay");
+  const closeOwnerChat = document.getElementById("closeOwnerChat");
+
+  const PRICE = 1150000;
+  const OWNER_NAME = "Abdi Home";
+
   let currentPhoto = 0;
   let toastTimer;
   let isFavorite = false;
 
+  // =====================================
   // HELPER
+  // =====================================
+
   function formatRupiah(value) {
     return new Intl.NumberFormat("id-ID", {
       style: "currency",
@@ -29,6 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showToast(message) {
+    if (!toast) return;
+
     toast.textContent = message;
     toast.classList.add("show");
 
@@ -39,48 +54,68 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2600);
   }
 
+  function updateBodyScroll() {
+    const chatActive = ownerChat?.classList.contains("active");
+    const bookingActive = bookingModal?.classList.contains("active");
+    const lightboxActive = lightbox?.classList.contains("active");
+
+    document.body.style.overflow =
+      chatActive || bookingActive || lightboxActive
+        ? "hidden"
+        : "";
+  }
+
   function openModal(modal) {
+    if (!modal) return;
+
     modal.classList.add("active");
     modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+
+    updateBodyScroll();
   }
 
   function closeModal(modal) {
+    if (!modal) return;
+
     modal.classList.remove("active");
     modal.setAttribute("aria-hidden", "true");
 
-    if (
-      !bookingModal.classList.contains("active") &&
-      !lightbox.classList.contains("active")
-    ) {
-      document.body.style.overflow = "";
-    }
+    updateBodyScroll();
   }
 
-  // PHOTO GALLERY
+  // =====================================
+  // PHOTO GALLERY - 12 PHOTOS
+  // =====================================
+
   const photoButtons = Array.from(
     document.querySelectorAll(".photo-button")
   );
 
-  const photos = photoButtons.map(button => {
-    const image = button.querySelector("img");
+  const photos = photoButtons
+    .map(button => {
+      const image = button.querySelector("img");
 
-    return {
-      src: image.src,
-      alt: image.alt
-    };
-  });
+      if (!image) return null;
+
+      return {
+        src: image.src,
+        alt: image.alt
+      };
+    })
+    .filter(Boolean);
 
   function showPhoto(index) {
-    if (photos.length === 0) return;
+    if (!photos.length || !lightboxImage) return;
 
     currentPhoto = (index + photos.length) % photos.length;
 
     lightboxImage.src = photos[currentPhoto].src;
     lightboxImage.alt = photos[currentPhoto].alt;
 
-    photoCounter.textContent =
-      `${currentPhoto + 1} / ${photos.length}`;
+    if (photoCounter) {
+      photoCounter.textContent =
+        `${currentPhoto + 1} / ${photos.length}`;
+    }
   }
 
   function openLightbox(index) {
@@ -95,45 +130,44 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("lightboxClose")
-    .addEventListener("click", () => {
+    ?.addEventListener("click", () => {
       closeModal(lightbox);
     });
 
   document.getElementById("prevPhoto")
-    .addEventListener("click", () => {
+    ?.addEventListener("click", () => {
       showPhoto(currentPhoto - 1);
     });
 
   document.getElementById("nextPhoto")
-    .addEventListener("click", () => {
+    ?.addEventListener("click", () => {
       showPhoto(currentPhoto + 1);
     });
 
-  lightbox.addEventListener("click", event => {
+  lightbox?.addEventListener("click", event => {
     if (event.target === lightbox) {
       closeModal(lightbox);
     }
   });
 
-  // ROOM SELECTION
-  function updateRoom() {
-    const selectedOption =
-      roomSelect.options[roomSelect.selectedIndex];
+  // =====================================
+  // FIXED PROPERTY PRICE
+  // =====================================
 
-    const price = Number(roomSelect.value);
-    const roomName = selectedOption.dataset.room;
-
-    summaryRoom.textContent = roomName;
-    summaryPrice.textContent = formatRupiah(price);
-
+  if (bookingPrice) {
     bookingPrice.innerHTML =
-      `${formatRupiah(price)}<span>/bulan</span>`;
+      `${formatRupiah(PRICE)}<span>/bulan</span>`;
   }
 
-  roomSelect.addEventListener("change", updateRoom);
+  if (summaryPrice) {
+    summaryPrice.textContent = formatRupiah(PRICE);
+  }
 
+  // =====================================
   // DURATION SELECTION
-  durationSelect.addEventListener("change", () => {
+  // =====================================
+
+  durationSelect?.addEventListener("change", () => {
     const duration = Number(durationSelect.value);
 
     const durationText = duration === 1
@@ -143,18 +177,15 @@ document.addEventListener("DOMContentLoaded", () => {
     showToast(`Durasi sewa ${durationText} dipilih.`);
   });
 
+  // =====================================
   // BOOKING
+  // =====================================
+
   document.getElementById("bookingBtn")
-    .addEventListener("click", () => {
+    ?.addEventListener("click", () => {
 
-      const selectedOption =
-        roomSelect.options[roomSelect.selectedIndex];
-
-      const roomName = selectedOption.dataset.room;
-      const price = Number(roomSelect.value);
-      const duration = Number(durationSelect.value);
-
-      const dateValue = moveInDate.value;
+      const duration = Number(durationSelect?.value || 1);
+      const dateValue = moveInDate?.value;
 
       let formattedDate = "Belum dipilih";
 
@@ -168,30 +199,40 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      document.getElementById("modalRoom").textContent = roomName;
+      const modalRoom = document.getElementById("modalRoom");
+      const modalPrice = document.getElementById("modalPrice");
+      const modalDate = document.getElementById("modalDate");
 
-      document.getElementById("modalPrice").textContent =
-        `${formatRupiah(price)} / bulan`;
+      if (modalRoom) {
+        modalRoom.textContent = "Kamar Kos";
+      }
 
-      document.getElementById("modalDate").textContent =
-        `${formattedDate} (${duration} bulan)`;
+      if (modalPrice) {
+        modalPrice.textContent =
+          `${formatRupiah(PRICE)} / bulan`;
+      }
+
+      if (modalDate) {
+        modalDate.textContent =
+          `${formattedDate} (${duration} bulan)`;
+      }
 
       openModal(bookingModal);
     });
 
   document.getElementById("bookingModalClose")
-    .addEventListener("click", () => {
+    ?.addEventListener("click", () => {
       closeModal(bookingModal);
     });
 
-  bookingModal.addEventListener("click", event => {
+  bookingModal?.addEventListener("click", event => {
     if (event.target === bookingModal) {
       closeModal(bookingModal);
     }
   });
 
   document.getElementById("confirmBookingBtn")
-    .addEventListener("click", () => {
+    ?.addEventListener("click", () => {
 
       closeModal(bookingModal);
 
@@ -200,10 +241,13 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
 
+  // =====================================
   // FAVORITE
+  // =====================================
+
   const favoriteBtn = document.getElementById("favoriteBtn");
 
-  favoriteBtn.addEventListener("click", () => {
+  favoriteBtn?.addEventListener("click", () => {
     isFavorite = !isFavorite;
 
     if (isFavorite) {
@@ -221,12 +265,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // =====================================
   // SHARE
+  // =====================================
+
   document.getElementById("shareBtn")
-    .addEventListener("click", async () => {
+    ?.addEventListener("click", async () => {
 
       const shareData = {
-        title: "Parami Suites Co Living - KOSIN",
+        title: "Kost Trinity Tanjung Duren - KOSIN",
         text: "Lihat properti kos ini di KOSIN.",
         url: window.location.href
       };
@@ -250,27 +297,55 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-  // CONTACT OWNER
-  function contactOwner() {
-    showToast(
-      "Fitur chat pemilik akan segera tersedia di KOSIN."
-    );
+  // =====================================
+  // OWNER CHAT - ABDI HOME
+  // =====================================
+
+  function openOwnerChat() {
+    if (!ownerChat || !chatOverlay) return;
+
+    ownerChat.classList.add("active");
+    chatOverlay.classList.add("active");
+
+    updateBodyScroll();
+  }
+
+  function closeOwnerChatPanel() {
+    if (!ownerChat || !chatOverlay) return;
+
+    ownerChat.classList.remove("active");
+    chatOverlay.classList.remove("active");
+
+    updateBodyScroll();
   }
 
   document.getElementById("contactOwnerBtn")
-    .addEventListener("click", contactOwner);
+    ?.addEventListener("click", openOwnerChat);
 
   document.getElementById("sidebarContactBtn")
-    .addEventListener("click", contactOwner);
+    ?.addEventListener("click", openOwnerChat);
 
+  closeOwnerChat?.addEventListener(
+    "click",
+    closeOwnerChatPanel
+  );
+
+  chatOverlay?.addEventListener(
+    "click",
+    closeOwnerChatPanel
+  );
+
+  // =====================================
   // SEARCH
+  // =====================================
+
   document.getElementById("searchForm")
-    .addEventListener("submit", event => {
+    ?.addEventListener("submit", event => {
 
       event.preventDefault();
 
       const keyword =
-        document.getElementById("searchInput").value.trim();
+        document.getElementById("searchInput")?.value.trim();
 
       if (!keyword) {
         showToast("Masukkan lokasi atau nama kos terlebih dahulu.");
@@ -280,24 +355,31 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast(`Pencarian "${keyword}" akan segera tersedia.`);
     });
 
+  // =====================================
   // MOBILE NAVIGATION
+  // =====================================
+
   const mobileMenuBtn =
     document.getElementById("mobileMenuBtn");
 
   const mainNav = document.querySelector(".main-nav");
 
-  mobileMenuBtn.addEventListener("click", () => {
-    mainNav.classList.toggle("mobile-open");
+  mobileMenuBtn?.addEventListener("click", () => {
+    mainNav?.classList.toggle("mobile-open");
   });
 
-  mainNav.querySelectorAll("a").forEach(link => {
+  mainNav?.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mainNav.classList.remove("mobile-open");
     });
   });
 
+  // =====================================
   // DETAIL NAVIGATION
-  const detailLinks = document.querySelectorAll(".detail-nav-link");
+  // =====================================
+
+  const detailLinks =
+    document.querySelectorAll(".detail-nav-link");
 
   detailLinks.forEach(link => {
     link.addEventListener("click", () => {
@@ -309,27 +391,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // =====================================
   // DESCRIPTION TOGGLE
+  // =====================================
+
   const descriptionText =
     document.getElementById("descriptionText");
 
   const descriptionToggle =
     document.getElementById("descriptionToggle");
 
-  descriptionToggle.addEventListener("click", () => {
-    descriptionText.classList.toggle("expanded");
+  descriptionToggle?.addEventListener("click", () => {
+    descriptionText?.classList.toggle("expanded");
 
     const expanded =
-      descriptionText.classList.contains("expanded");
+      descriptionText?.classList.contains("expanded");
 
     descriptionToggle.textContent = expanded
       ? "Lihat lebih sedikit"
       : "Lihat lebih banyak";
   });
 
+  // =====================================
   // KEYBOARD CONTROLS
+  // =====================================
+
   document.addEventListener("keydown", event => {
-    if (lightbox.classList.contains("active")) {
+
+    if (event.key === "Escape") {
+      closeOwnerChatPanel();
+
+      if (lightbox?.classList.contains("active")) {
+        closeModal(lightbox);
+      }
+
+      if (bookingModal?.classList.contains("active")) {
+        closeModal(bookingModal);
+      }
+    }
+
+    if (lightbox?.classList.contains("active")) {
       if (event.key === "ArrowRight") {
         showPhoto(currentPhoto + 1);
       }
@@ -337,31 +438,30 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.key === "ArrowLeft") {
         showPhoto(currentPhoto - 1);
       }
-
-      if (event.key === "Escape") {
-        closeModal(lightbox);
-      }
-    }
-
-    if (
-      event.key === "Escape" &&
-      bookingModal.classList.contains("active")
-    ) {
-      closeModal(bookingModal);
     }
   });
 
+  // =====================================
   // MINIMUM MOVE-IN DATE
-  const today = new Date();
+  // =====================================
 
-  const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-  ).toISOString().split("T")[0];
+  if (moveInDate) {
+    const today = new Date();
 
-  moveInDate.min = localDate;
+    const localDate = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
 
+    moveInDate.min = localDate;
+  }
+
+  // =====================================
   // INITIALIZE
-  updateRoom();
+  // =====================================
 
   console.log("KOSIN Property Detail berhasil dimuat.");
+  console.log(`Jumlah foto galeri: ${photos.length}`);
+  console.log(`Harga properti: ${formatRupiah(PRICE)}`);
+  console.log(`Pemilik properti: ${OWNER_NAME}`);
+
 });
