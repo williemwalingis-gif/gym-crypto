@@ -1177,3 +1177,8 @@ img {
     height: 95px;
   }
 }
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
