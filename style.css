@@ -1545,3 +1545,29 @@ img {
     gap: 20px;
   }
 }
+/* TRANSAKSI BERHASIL */
+
+.successful-transactions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 28px 0 38px;
+  color: #343a40;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.transaction-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  color: #159b55;
+  flex-shrink: 0;
+}
+
+.transaction-icon svg {
+  width: 26px;
+  height: 26px;
+}
