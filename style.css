@@ -1860,3 +1860,381 @@ img {
     font-size: 15px;
   }
 }
+
+/* =====================================
+   HALAMAN PENGAJUAN SEWA KOSIN
+===================================== */
+
+.rental-application {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: #f8f9fa;
+  overflow-y: auto;
+  color: #303b38;
+}
+
+.rental-application.active {
+  display: block;
+}
+
+.application-header {
+  height: 66px;
+  padding: 0 5%;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.application-brand img {
+  width: 105px;
+  height: auto;
+  object-fit: contain;
+}
+
+.application-close {
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  color: #777;
+  cursor: pointer;
+}
+
+.application-container {
+  max-width: 1180px;
+  margin: 35px auto;
+  padding: 0 24px 50px;
+}
+
+.application-back {
+  border: 0;
+  background: transparent;
+  color: #555;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 25px;
+}
+
+.application-container > h1 {
+  font-size: 28px;
+  margin: 0 0 35px;
+}
+
+/* PROGRESS */
+
+.application-progress {
+  display: flex;
+  align-items: flex-start;
+  max-width: 650px;
+  margin-bottom: 35px;
+}
+
+.progress-step {
+  text-align: center;
+  flex: 0 0 auto;
+  min-width: 95px;
+}
+
+.progress-step span {
+  width: 27px;
+  height: 27px;
+  border: 3px solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  background: #fff;
+  color: #888;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.progress-step.active span {
+  border-color: #159b55;
+  color: #159b55;
+}
+
+.progress-step p {
+  font-size: 12px;
+  color: #777;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.progress-step.active p {
+  color: #159b55;
+  font-weight: 700;
+}
+
+.progress-line {
+  height: 3px;
+  background: #e5e5e5;
+  flex: 1;
+  margin-top: 12px;
+  min-width: 30px;
+}
+
+/* LAYOUT */
+
+.application-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.application-main {
+  min-width: 0;
+}
+
+.application-card {
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+
+.application-card h3 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.application-card h3 span {
+  color: #888;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.application-card h4 {
+  font-size: 14px;
+  margin: 16px 0 12px;
+}
+
+.application-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 13px;
+  margin: 13px 0;
+}
+
+.application-detail-row span {
+  color: #777;
+}
+
+.application-detail-row strong {
+  text-align: right;
+  font-weight: 600;
+}
+
+.application-divider {
+  border-top: 1px solid #eee;
+  margin: 18px 0;
+}
+
+/* FORM PENYEWA */
+
+.application-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.application-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.application-field label,
+.application-card > label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.application-field input,
+.application-field select,
+.application-card textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 7px;
+  background: #fff;
+  color: #333;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.application-field input:focus,
+.application-field select:focus,
+.application-card textarea:focus {
+  outline: none;
+  border-color: #159b55;
+  box-shadow: 0 0 0 2px rgba(21, 155, 85, 0.1);
+}
+
+/* CATATAN */
+
+.application-card textarea {
+  display: block;
+  margin-top: 12px;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.application-char-count {
+  text-align: right;
+  font-size: 11px;
+  color: #999;
+  margin-top: 6px;
+}
+
+.application-help {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+/* UPLOAD KTP */
+
+.ktp-upload {
+  width: 145px;
+  min-height: 125px;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  cursor: pointer;
+  color: #555;
+  background: #fafafa;
+  text-align: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.ktp-upload:hover {
+  border-color: #159b55;
+  background: #f4fbf6;
+}
+
+.ktp-upload-icon {
+  font-size: 27px;
+  color: #159b55;
+}
+
+.ktp-upload strong {
+  font-size: 12px;
+}
+
+.ktp-upload small {
+  color: #999;
+  font-size: 10px;
+}
+
+/* SIDEBAR */
+
+.application-sidebar {
+  position: sticky;
+  top: 85px;
+}
+
+.application-property-name {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.application-total {
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+  font-size: 14px;
+}
+
+.application-total strong {
+  color: #159b55;
+  font-size: 16px;
+}
+
+/* BUTTON */
+
+.application-submit {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 7px;
+  background: #159b55;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.application-submit:hover {
+  background: #108448;
+}
+
+.application-disclaimer {
+  text-align: center;
+  color: #999;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+  .application-container {
+    margin-top: 22px;
+    padding: 0 15px 35px;
+  }
+
+  .application-container > h1 {
+    font-size: 23px;
+  }
+
+  .application-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .application-sidebar {
+    position: static;
+    grid-row: 1;
+  }
+
+  .application-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-progress {
+    width: 100%;
+  }
+
+  .progress-step {
+    min-width: 75px;
+  }
+
+  .progress-step p {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .application-card {
+    padding: 17px;
+  }
+}

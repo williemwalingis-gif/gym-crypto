@@ -576,6 +576,241 @@
   </div>
 
   
+<!-- HALAMAN PENGAJUAN SEWA -->
+<section class="rental-application" id="rentalApplication" aria-hidden="true">
+
+  <header class="application-header">
+    <a href="#" class="application-brand">
+      <img src="./kosan.png" alt="KOSIN">
+    </a>
+    <button type="button" id="closeApplication" class="application-close">
+      ✕
+    </button>
+  </header>
+
+  <div class="application-container">
+
+    <button type="button" class="application-back" id="backToProperty">
+      ‹ Kembali ke properti
+    </button>
+
+    <h1>Pengajuan Sewa</h1>
+
+    <!-- PROGRESS -->
+    <div class="application-progress">
+      <div class="progress-step active">
+        <span>1</span>
+        <p>Ajukan Sewa</p>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step">
+        <span>2</span>
+        <p>Bayar Sewa Pertama</p>
+      </div>
+      <div class="progress-line"></div>
+      <div class="progress-step">
+        <span>3</span>
+        <p>Check-in</p>
+      </div>
+    </div>
+
+    <form id="rentalApplicationForm">
+
+      <div class="application-layout">
+
+        <div class="application-main">
+
+          <!-- WAKTU DAN DURASI -->
+          <section class="application-card">
+            <h3>Waktu dan durasi ngekos</h3>
+
+            <div class="application-detail-row">
+              <span>Hitungan sewa</span>
+              <strong id="applicationDurationType">Per Bulan</strong>
+            </div>
+
+            <div class="application-detail-row">
+              <span>Durasi</span>
+              <strong id="applicationDuration">1 Bulan</strong>
+            </div>
+
+            <div class="application-detail-row">
+              <span>Tanggal mulai</span>
+              <strong id="applicationDate">Belum dipilih</strong>
+            </div>
+
+            <div class="application-divider"></div>
+
+            <h4>Biaya sewa kos</h4>
+
+            <div class="application-detail-row">
+              <span>Harga sewa per bulan</span>
+              <strong id="applicationMonthlyPrice">Rp1.150.000</strong>
+            </div>
+
+            <div class="application-detail-row">
+              <span>Total biaya sewa</span>
+              <strong id="applicationTotalPrice">Rp1.150.000</strong>
+            </div>
+          </section>
+
+          <!-- INFORMASI PENYEWA -->
+          <section class="application-card">
+            <h3>Informasi penyewa</h3>
+
+            <div class="application-form-grid">
+
+              <div class="application-field">
+                <label for="tenantCount">Jumlah penyewa</label>
+                <select id="tenantCount" required>
+                  <option value="1">1 Orang</option>
+                  <option value="2">2 Orang</option>
+                </select>
+              </div>
+
+              <div class="application-field">
+                <label for="tenantName">Nama penyewa</label>
+                <input
+                  type="text"
+                  id="tenantName"
+                  placeholder="Masukkan nama lengkap"
+                  required
+                >
+              </div>
+
+              <div class="application-field">
+                <label for="tenantPhone">Nomor HP</label>
+                <input
+                  type="tel"
+                  id="tenantPhone"
+                  placeholder="Contoh: 081234567890"
+                  required
+                >
+              </div>
+
+              <div class="application-field">
+                <label for="tenantGender">Jenis kelamin</label>
+                <select id="tenantGender" required>
+                  <option value="">Pilih jenis kelamin</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+
+              <div class="application-field">
+                <label for="tenantJob">Pekerjaan</label>
+                <select id="tenantJob" required>
+                  <option value="">Pilih pekerjaan</option>
+                  <option>Mahasiswa</option>
+                  <option>Karyawan Swasta</option>
+                  <option>PNS</option>
+                  <option>Wiraswasta</option>
+                  <option>Freelancer</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+
+              <div class="application-field">
+                <label for="tenantCompany">Nama instansi/perusahaan</label>
+                <input
+                  type="text"
+                  id="tenantCompany"
+                  placeholder="Nama kampus atau perusahaan"
+                  required
+                >
+              </div>
+
+            </div>
+          </section>
+
+          <!-- CATATAN TAMBAHAN -->
+          <section class="application-card">
+            <h3>Catatan tambahan <span>(opsional)</span></h3>
+            <label for="tenantNote">
+              Penjelasan terkait pengajuan sewa dan transaksimu
+            </label>
+            <textarea
+              id="tenantNote"
+              maxlength="200"
+              rows="4"
+              placeholder="Ada permintaan lokasi/lantai kamar yang diinginkan? Atau barang tambahan lain yang dibawa? Informasikan di sini."
+            ></textarea>
+            <div class="application-char-count">
+              <span id="noteCount">0</span>/200
+            </div>
+          </section>
+
+          <!-- DOKUMEN PERSYARATAN -->
+          <section class="application-card">
+            <h3>Dokumen persyaratan masuk kos</h3>
+            <p class="application-help">
+              Dokumen diperlukan untuk verifikasi pemilik kos.
+              Foto KTP bersifat opsional untuk simulasi ini.
+            </p>
+
+            <label for="tenantKtp" class="ktp-upload">
+              <span class="ktp-upload-icon">▧</span>
+              <strong id="ktpUploadText">Upload foto KTP</strong>
+              <small>Opsional · JPG, PNG, atau PDF</small>
+            </label>
+
+            <input
+              type="file"
+              id="tenantKtp"
+              accept="image/jpeg,image/png,application/pdf"
+              hidden
+            >
+          </section>
+
+          <button type="submit" class="application-submit">
+            Ajukan Sewa
+          </button>
+
+          <p class="application-disclaimer">
+            Ini hanya simulasi KOSIN. Tidak ada pembayaran atau pengiriman
+            dokumen sungguhan.
+          </p>
+
+        </div>
+
+        <!-- RINGKASAN PEMBAYARAN -->
+        <aside class="application-sidebar">
+          <div class="application-card">
+            <h3>Ringkasan pengajuan</h3>
+
+            <strong class="application-property-name">
+              Kost Trinity Tanjung Duren
+            </strong>
+
+            <div class="application-detail-row">
+              <span>Harga sewa</span>
+              <strong id="applicationSidePrice">Rp1.150.000</strong>
+            </div>
+
+            <div class="application-detail-row">
+              <span>Metode pembayaran</span>
+              <strong>Pembayaran penuh</strong>
+            </div>
+
+            <div class="application-divider"></div>
+
+            <div class="application-detail-row application-total">
+              <span>Pembayaran pertama</span>
+              <strong id="applicationFirstPayment">Rp1.150.000</strong>
+            </div>
+
+            <p class="application-help">
+              Rincian ini merupakan simulasi biaya sewa.
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </form>
+  </div>
+</section>
+<!-- END HALAMAN PENGAJUAN SEWA -->
+
 <!-- CHAT PEMILIK KOS -->
 <div class="chat-overlay" id="chatOverlay"></div>
 
