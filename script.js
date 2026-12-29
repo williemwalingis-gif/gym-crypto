@@ -231,15 +231,73 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.getElementById("confirmBookingBtn")
-    ?.addEventListener("click", () => {
+  
+// =====================================
+// HALAMAN PENGAJUAN SEWA
+// =====================================
 
-      closeModal(bookingModal);
+const rentalApplication =
+  document.getElementById("rentalApplication");
 
-      showToast(
-        "Simulasi pengajuan sewa berhasil! Belum ada transaksi sungguhan."
-      );
-    });
+const rentalForm =
+  document.getElementById("rentalApplicationForm");
+
+// Tutup halaman pengajuan
+function closeRentalApplication() {
+  rentalApplication.classList.remove("active");
+  rentalApplication.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+// Tombol X
+document.getElementById("closeApplication")
+  .addEventListener("click", closeRentalApplication);
+
+// Kembali ke halaman properti
+document.getElementById("backToProperty")
+  .addEventListener("click", () => {
+    closeRentalApplication();
+  });
+
+// Hitung karakter catatan
+const tenantNote = document.getElementById("tenantNote");
+const noteCount = document.getElementById("noteCount");
+
+tenantNote.addEventListener("input", () => {
+  noteCount.textContent = tenantNote.value.length;
+});
+
+// Upload KTP opsional
+const tenantKtp = document.getElementById("tenantKtp");
+const ktpUploadText = document.getElementById("ktpUploadText");
+
+tenantKtp.addEventListener("change", () => {
+  if (tenantKtp.files.length > 0) {
+    ktpUploadText.textContent = tenantKtp.files[0].name;
+  } else {
+    ktpUploadText.textContent = "Upload foto KTP";
+  }
+});
+
+// Submit pengajuan
+rentalForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!rentalForm.reportValidity()) {
+    return;
+  }
+
+  showToast(
+    "Pengajuan sewa berhasil disimulasikan! Tidak ada transaksi sungguhan."
+  );
+
+  closeRentalApplication();
+
+  rentalForm.reset();
+  noteCount.textContent = "0";
+  ktpUploadText.textContent = "Upload foto KTP";
+});
+
 
   // =====================================
   // FAVORITE
