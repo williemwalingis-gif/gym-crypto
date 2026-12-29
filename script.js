@@ -241,6 +241,29 @@ const rentalApplication =
 
 const rentalForm =
   document.getElementById("rentalApplicationForm");
+  // TOMBOL KONFIRMASI SIMULASI
+const confirmBookingBtn =
+  document.getElementById("confirmBookingBtn");
+
+confirmBookingBtn?.addEventListener("click", () => {
+
+  // Tutup pop-up konfirmasi
+  closeModal(bookingModal);
+
+  // Buka halaman pengajuan sewa
+  if (rentalApplication) {
+    rentalApplication.classList.add("active");
+    rentalApplication.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    // Mulai dari bagian paling atas halaman
+    rentalApplication.scrollTop = 0;
+  } else {
+    showToast("Halaman pengajuan sewa tidak ditemukan.");
+  }
+
+});
 
 // Tutup halaman pengajuan
 function closeRentalApplication() {
