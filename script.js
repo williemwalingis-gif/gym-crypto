@@ -518,20 +518,23 @@ function showPaymentChoice() {
   openPaymentPopup();
 
   document.getElementById("continuePaymentBtn")
-    .addEventListener("click", () => {
+  .addEventListener("click", (event) => {
 
-      const selected = document.querySelector(
-        'input[name="paymentType"]:checked'
-      );
+    event.preventDefault();
 
-      if (!selected) {
-        alert("Silakan pilih DP atau pembayaran penuh.");
-        return;
-      }
+    const selected = paymentContent.querySelector(
+      'input[name="paymentType"]:checked'
+    );
 
-      selectedPaymentType = selected.value;
-      showPaymentDetails();
-    });
+    if (!selected) {
+      alert("Silakan pilih DP atau pembayaran penuh.");
+      return;
+    }
+
+    selectedPaymentType = selected.value;
+
+    showPaymentDetails();
+  });
 }
 
 // Tahap 2: Rincian nominal dan metode pembayaran
