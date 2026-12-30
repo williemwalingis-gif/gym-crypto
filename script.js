@@ -306,7 +306,10 @@ tenantKtp.addEventListener("change", () => {
 rentalForm?.addEventListener("submit", event => {
   event.preventDefault();
 
-  if (!rentalForm.reportValidity()) return;
+  if (!rentalForm.checkValidity()) {
+    rentalForm.reportValidity();
+    return;
+  }
 
   showPaymentChoice();
 });
@@ -485,10 +488,11 @@ function closePaymentPopup() {
 
 // Tahap 1: Pilih DP atau pembayaran penuh
 function showPaymentChoice() {
-  selectedPaymentType = "";
+  selectedPaymentType = "dp";
 
   paymentContent.innerHTML = `
     <h2>Pilih Metode Pembayaran Sewa</h2>
+
     <p class="kosin-payment-subtitle">
       Tentukan pembayaran pertama untuk pengajuan kos kamu.
     </p>
@@ -498,7 +502,8 @@ function showPaymentChoice() {
         <strong>DP 40%</strong><br>
         <small>Bayar uang muka terlebih dahulu</small>
       </span>
-      <input type="radio" name="paymentType" value="dp">
+      <input type="radio" name="paymentType"
+        value="dp" checked>
     </label>
 
     <label class="kosin-payment-option">
@@ -506,10 +511,11 @@ function showPaymentChoice() {
         <strong>Pembayaran Penuh</strong><br>
         <small>Bayar seluruh biaya sewa di awal</small>
       </span>
-      <input type="radio" name="paymentType" value="full">
+      <input type="radio" name="paymentType"
+        value="full">
     </label>
 
-    <button class="kosin-payment-button"
+    <button type="button" class="kosin-payment-button"
       id="continuePaymentBtn">
       Lanjutkan
     </button>
@@ -517,24 +523,29 @@ function showPaymentChoice() {
 
   openPaymentPopup();
 
+  paymentContent
+    .querySelectorAll('input[name="paymentType"]')
+    .forEach(radio => {
+      radio.addEventListener("change", () => {
+        selectedPaymentType = radio.value;
+      });
+    });
+
   document.getElementById("continuePaymentBtn")
-  .addEventListener("click", (event) => {
+    .addEventListener("click", () => {
 
-    event.preventDefault();
+      const selected = paymentContent.querySelector(
+        'input[name="paymentType"]:checked'
+      );
 
-    const selected = paymentContent.querySelector(
-      'input[name="paymentType"]:checked'
-    );
+      if (!selected) {
+        showToast("Silakan pilih metode pembayaran.");
+        return;
+      }
 
-    if (!selected) {
-      alert("Silakan pilih DP atau pembayaran penuh.");
-      return;
-    }
-
-    selectedPaymentType = selected.value;
-
-    showPaymentDetails();
-  });
+      selectedPaymentType = selected.value;
+      showPaymentDetails();
+    });
 }
 
 // Tahap 2: Rincian nominal dan metode pembayaran
