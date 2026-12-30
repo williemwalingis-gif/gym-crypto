@@ -16,9 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightbox = document.getElementById("lightbox");
   const lightboxImage = document.getElementById("lightboxImage");
   const photoCounter = document.getElementById("photoCounter");
-  // PAYMENT ELEMENTS
-const paymentOverlay = document.getElementById("paymentOverlay");
-const paymentResultOverlay = document.getElementById("paymentResultOverlay");
 
   // CHAT ELEMENTS
   const ownerChat = document.getElementById("ownerChat");
@@ -58,23 +55,15 @@ const paymentResultOverlay = document.getElementById("paymentResultOverlay");
   }
 
   function updateBodyScroll() {
-  const chatActive = ownerChat?.classList.contains("active");
-  const bookingActive = bookingModal?.classList.contains("active");
-  const lightboxActive = lightbox?.classList.contains("active");
-  const rentalActive = rentalApplication?.classList.contains("active");
-  const paymentActive = paymentOverlay?.classList.contains("active");
-  const resultActive = paymentResultOverlay?.classList.contains("active");
+    const chatActive = ownerChat?.classList.contains("active");
+    const bookingActive = bookingModal?.classList.contains("active");
+    const lightboxActive = lightbox?.classList.contains("active");
 
-  document.body.style.overflow =
-    chatActive ||
-    bookingActive ||
-    lightboxActive ||
-    rentalActive ||
-    paymentActive ||
-    resultActive
-      ? "hidden"
-      : "";
-}
+    document.body.style.overflow =
+      chatActive || bookingActive || lightboxActive
+        ? "hidden"
+        : "";
+  }
 
   function openModal(modal) {
     if (!modal) return;
