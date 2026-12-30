@@ -302,24 +302,153 @@ tenantKtp.addEventListener("change", () => {
   }
 });
 
-// Submit pengajuan
+// =====================================
+// SISTEM PEMBAYARAN KOSIN
+// =====================================
+
+const paymentOverlay = document.getElementById("paymentOverlay");
+const paymentResultOverlay = document.getElementById("paymentResultOverlay");
+
+const DP_AMOUNT = 400000;
+const FULL_AMOUNT = PRICE;
+
+const paymentPlanInputs = document.querySelectorAll(
+  'input[name="paymentPlan"]'
+);
+
+const paymentMethodInputs = document.querySelectorAll(
+  'input[name="paymentMethod"]'
+);
+
+// Format nominal pembayaran
+function updatePaymentSummary() {
+  const selectedPlan = document.querySelector(
+    'input[name="paymentPlan"]:checked'
+  );
+
+  if (!selectedPlan) return;
+
+  const isDP = selectedPlan.value === "dp";
+  const amount = isDP ? DP_AMOUNT : FULL_AMOUNT;
+  const remaining = PRICE - amount;
+
+  document.getElementById("paymentBasePrice").textContent =
+    formatRupiah(PRICE);
+
+  document.getElementById("dpAmount").textContent =
+    formatRupiah(DP_AMOUNT);
+
+  document.getElementById("fullAmount").textContent =
+    formatRupiah(FULL_AMOUNT);
+
+  document.getElementById("selectedPlanText").textContent =
+    isDP ? "DP Rp400.000" : "Pembayaran penuh";
+
+  document.getElementById("selectedPaymentAmount").textContent =
+    formatRupiah(amount);
+
+  document.getElementById("remainingPaymentRow").style.display =
+    isDP ? "flex" : "none";
+
+  document.getElementById("remainingPayment").textContent =
+    formatRupiah(remaining);
+}
+
+paymentPlanInputs.forEach(input => {
+  input.addEventListener("change", updatePaymentSummary);
+});
+
+// Submit pengajuan sewa
 rentalForm.addEventListener("submit", event => {
   event.preventDefault();
 
-  if (!rentalForm.reportValidity()) {
+  if (!rentalForm.reportValidity()) return;
+
+  if (!paymentOverlay) {
+    showToast("Popup pembayaran tidak ditemukan.");
     return;
   }
 
-  showToast(
-    "Pengajuan sewa berhasil disimulasikan! Tidak ada transaksi sungguhan."
-  );
+  updatePaymentSummary();
 
   closeRentalApplication();
 
-  rentalForm.reset();
-  noteCount.textContent = "0";
-  ktpUploadText.textContent = "Upload foto KTP";
+  paymentOverlay.classList.add("active");
+  paymentOverlay.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
 });
+
+// Tutup popup pembayaran
+document.getElementById("closePaymentModal")
+  ?.addEventListener("click", () => {
+    paymentOverlay.classList.remove("active");
+    paymentOverlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  });
+
+// Lanjutkan simulasi pembayaran
+document.getElementById("continuePaymentBtn")
+  ?.addEventListener("click", () => {
+
+    const selectedPlan = document.querySelector(
+      'input[name="paymentPlan"]:checked'
+    );
+
+    const selectedMethod = document.querySelector(
+      'input[name="paymentMethod"]:checked'
+    );
+
+    if (!selectedPlan || !selectedMethod) {
+      showToast("Pilih jenis dan metode pembayaran.");
+      return;
+    }
+
+    const isDP = selectedPlan.value === "dp";
+    const amount = isDP ? DP_AMOUNT : FULL_AMOUNT;
+
+    document.getElementById("resultMethod").textContent =
+      selectedMethod.value;
+
+    document.getElementById("resultPlan").textContent =
+      isDP ? "DP Rp400.000" : "Pembayaran penuh";
+
+    document.getElementById("resultAmount").textContent =
+      formatRupiah(amount);
+
+    paymentOverlay.classList.remove("active");
+    paymentOverlay.setAttribute("aria-hidden", "true");
+
+    paymentResultOverlay.classList.add("active");
+    paymentResultOverlay.setAttribute("aria-hidden", "false");
+  });
+
+// Tutup popup hasil pembayaran
+function closePaymentResult() {
+  paymentResultOverlay.classList.remove("active");
+  paymentResultOverlay.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("closePaymentResult")
+  ?.addEventListener("click", closePaymentResult);
+
+// Selesaikan simulasi
+document.getElementById("finishPaymentBtn")
+  ?.addEventListener("click", () => {
+
+    closePaymentResult();
+
+    rentalForm.reset();
+
+    if (noteCount) noteCount.textContent = "0";
+    if (ktpUploadText) {
+      ktpUploadText.textContent = "Upload foto KTP";
+    }
+
+    showToast(
+      "Simulasi pembayaran berhasil! Tidak ada transaksi sungguhan."
+    );
+  });
 
 
   // =====================================

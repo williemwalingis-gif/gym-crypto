@@ -893,5 +893,120 @@
   </footer>
 
   <script src="script.js"></script>
+  <!-- POP-UP PILIHAN DAN METODE PEMBAYARAN -->
+<div class="payment-overlay" id="paymentOverlay" aria-hidden="true">
+  <div class="payment-modal">
+    <button type="button" class="payment-close" id="closePaymentModal">&times;</button>
+
+    <div class="payment-heading">
+      <span class="payment-icon">🏠</span>
+      <h2>Pilih Pembayaran</h2>
+      <p>Tentukan metode pembayaran sewa kos pertamamu.</p>
+    </div>
+
+    <div class="payment-price">
+      <span>Harga sewa</span>
+      <strong id="paymentBasePrice">Rp1.150.000</strong>
+    </div>
+
+    <h3>Metode pembayaran sewa</h3>
+
+    <label class="payment-choice">
+      <input type="radio" name="paymentPlan" value="dp" checked>
+      <span>
+        <strong>Bayar DP 40%</strong>
+        <small>Bayar sebagian terlebih dahulu, sisanya dilunasi kemudian.</small>
+      </span>
+      <b id="dpAmount">Rp460.000</b>
+    </label>
+
+    <label class="payment-choice">
+      <input type="radio" name="paymentPlan" value="full">
+      <span>
+        <strong>Pembayaran penuh</strong>
+        <small>Bayar seluruh biaya sewa di awal.</small>
+      </span>
+      <b id="fullAmount">Rp1.150.000</b>
+    </label>
+
+    <div class="payment-detail">
+      <h3>Rincian pembayaran</h3>
+      <div>
+        <span>Metode pembayaran</span>
+        <strong id="selectedPlanText">DP 40%</strong>
+      </div>
+      <div>
+        <span>Jumlah yang dibayar</span>
+        <strong class="payment-total" id="selectedPaymentAmount">Rp460.000</strong>
+      </div>
+      <div id="remainingPaymentRow">
+        <span>Sisa pelunasan</span>
+        <strong id="remainingPayment">Rp690.000</strong>
+      </div>
+    </div>
+
+    <h3 class="payment-method-title">Pilih metode pembayaran</h3>
+
+    <div class="payment-methods">
+      <label class="method-option">
+        <input type="radio" name="paymentMethod" value="DANA" checked>
+        <span class="method-logo dana-logo">DANA</span>
+        <strong>DANA</strong>
+      </label>
+
+      <label class="method-option">
+        <input type="radio" name="paymentMethod" value="QRIS">
+        <span class="method-logo qris-logo">QRIS</span>
+        <strong>QRIS</strong>
+      </label>
+
+      <label class="method-option">
+        <input type="radio" name="paymentMethod" value="ShopeePay">
+        <span class="method-logo shopee-logo">S</span>
+        <strong>ShopeePay</strong>
+      </label>
+    </div>
+
+    <button type="button" class="payment-submit" id="continuePaymentBtn">
+      Lanjutkan Pembayaran
+    </button>
+
+    <p class="payment-disclaimer">
+      Ini merupakan simulasi pembayaran KOSIN. Tidak ada uang yang ditransfer.
+    </p>
+  </div>
+</div>
+
+<!-- POP-UP KONFIRMASI SIMULASI PEMBAYARAN -->
+<div class="payment-overlay" id="paymentResultOverlay" aria-hidden="true">
+  <div class="payment-modal payment-result-modal">
+    <button type="button" class="payment-close" id="closePaymentResult">&times;</button>
+    <div class="payment-success-icon">✓</div>
+    <h2>Simulasi Pembayaran</h2>
+    <p>Berikut ringkasan pembayaran pengajuan sewamu.</p>
+
+    <div class="payment-result-details">
+      <div>
+        <span>Metode pembayaran</span>
+        <strong id="resultMethod">DANA</strong>
+      </div>
+      <div>
+        <span>Jenis pembayaran</span>
+        <strong id="resultPlan">DP 40%</strong>
+      </div>
+      <div>
+        <span>Total pembayaran</span>
+        <strong id="resultAmount">Rp460.000</strong>
+      </div>
+    </div>
+
+    <button type="button" class="payment-submit" id="finishPaymentBtn">
+      Selesai
+    </button>
+    <p class="payment-disclaimer">
+      Pembayaran ini hanya simulasi dan belum diproses melalui penyedia pembayaran.
+    </p>
+  </div>
+</div>
 </body>
 </html>
